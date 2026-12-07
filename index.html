@@ -169,6 +169,35 @@
   footer{border-top:1px solid var(--line);padding:32px 0;font-size:14px;color:var(--text-soft)}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+  /* Mientras tú cortas (spec 028): la nuca se corta con el scroll y Navaja contesta al lado */
+  .mientras{padding:0;height:420vh;position:relative}
+  .m-escena{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:var(--canvas)}
+  #m-lienzo{position:absolute;inset:0;width:100%;height:100%}
+  .m-herr{position:absolute;top:0;left:0;height:auto;visibility:hidden;transform-origin:50% 0;will-change:transform;
+    filter:drop-shadow(0 18px 26px rgba(0,0,0,.55));pointer-events:none}
+  .m-velo{position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(to top,rgba(14,13,11,.94) 0%,rgba(14,13,11,.62) 34%,transparent 50%)}
+  .m-texto{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;
+    padding-bottom:clamp(24px,5vh,64px);pointer-events:none}
+  .m-texto h2{font-size:clamp(38px,5vw,78px);margin-top:10px}
+  .m-texto h2 em{font-style:normal;color:var(--brass)}
+  .m-reloj{margin:14px 0 0;font-size:14px;color:var(--text-soft);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+  .m-reloj b{color:var(--text)}
+  .m-chat{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .m-chat li{max-width:86%;padding:10px 14px;border-radius:16px;font-size:15px;line-height:1.45;
+    opacity:0;transform:translateY(10px) scale(.98);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+  .m-chat li.on{opacity:1;transform:none}
+  .m-cli{align-self:flex-start;background:#29241A;border-bottom-left-radius:4px}
+  .m-nav{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-right-radius:4px}
+  .m-nav b{color:var(--ok);margin-right:6px}
+  .m-aviso{align-self:flex-start;border:1px dashed var(--brass-lo);color:var(--brass-hi);font-size:14px}
+  @media (max-width:899px){.m-chat li.viejo,.m-chat li:not(.on){display:none}}
+  @media (min-width:900px){
+    .m-velo{background:linear-gradient(to right,rgba(14,13,11,.95) 0%,rgba(14,13,11,.62) 34%,transparent 52%)}
+    .m-texto{justify-content:center;padding-bottom:0}
+    .m-texto>*{max-width:500px}
+  }
+
   /* Reveal on scroll */
   .js .rise{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
   .js .rise.on{opacity:1;transform:none}
@@ -177,6 +206,9 @@
     .js .rise,.js .chat .msg{opacity:1;transform:none;transition:none}
     .typing i{animation:none}
     .feat:hover{transform:none}
+    .mientras{height:auto}
+    .m-escena{position:relative}
+    .m-chat li{opacity:1;transform:none;transition:none}
   }
 </style>
 </head>
@@ -249,6 +281,28 @@
       </div>
     </div>
   </div>
+
+  <section class="mientras" id="mientras" aria-labelledby="mientras-t">
+    <div class="m-escena" id="m-escena">
+      <canvas id="m-lienzo" aria-hidden="true"></canvas>
+      <img class="m-herr" id="m-maquina" src="escenas/maquina.svg" alt="" width="130" height="400">
+      <img class="m-herr" id="m-navaja" src="escenas/navaja.svg" alt="" width="420" height="130">
+      <div class="m-velo" aria-hidden="true"></div>
+      <div class="wrap m-texto">
+        <p class="eyebrow">Mientras tú cortas</p>
+        <h2 id="mientras-t">Tú haces el fade.<br><em>Navaja</em> llena la agenda.</h2>
+        <p class="m-reloj" aria-hidden="true"><b id="m-hora">3:12</b> p. m. · <span id="m-fase">Marcando la línea</span></p>
+        <ol class="m-chat" id="m-chat">
+          <li class="m-cli" data-desde="0.22">Hola, ¿hay cupo hoy para un fade?</li>
+          <li class="m-nav" data-desde="0.32">¡Hola, Andrés! Sí: a las 4:40 o a las 6:20. ¿Cuál te sirve?</li>
+          <li class="m-cli" data-desde="0.42">A las 4:40 porfa</li>
+          <li class="m-nav" data-desde="0.5"><b>✓ Agendado</b>Fade · hoy 4:40 p. m.</li>
+          <li class="m-aviso" data-desde="0.66">Recordatorio enviado a Camilo: su cita es a las 5:20.</li>
+          <li class="m-aviso" data-desde="0.86"><b>Agenda de hoy: 9 de 9 sillas.</b> Y tú no soltaste la máquina.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
 
   <section aria-labelledby="dolor-t">
     <div class="wrap">
@@ -396,6 +450,7 @@
   </div>
 </footer>
 
+<script src="escenas/escena-oficio.js"></script>
 <script>
   document.documentElement.classList.add('js');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -430,6 +485,42 @@
       setTimeout(() => { typing.style.display = 'none'; m.classList.add('on'); }, t);
       t += 900;
     });
+  }
+  // Mientras tú cortas: la escena (bundle de lavadero/web_cliente, npm run escenas) sigue al scroll
+  const mEsc = document.getElementById('m-escena');
+  if (mEsc && window.EscenaOficio) {
+    const sec = document.getElementById('mientras');
+    const mMsgs = [...document.querySelectorAll('#m-chat li')];
+    const mHora = document.getElementById('m-hora');
+    const mFase = document.getElementById('m-fase');
+    const fases = ['Marcando la línea', 'Fade a máquina', 'Detalle a navaja', 'Corte listo'];
+    const texto = p => {
+      mHora.textContent = '3:' + String(Math.round(12 + 40 * p)).padStart(2, '0');
+      mFase.textContent = fases[EscenaOficio.capituloDe(p)];
+      const vis = mMsgs.filter(m => p >= Number(m.dataset.desde));
+      mMsgs.forEach(m => {
+        const i = vis.indexOf(m);
+        m.classList.toggle('on', i > -1);
+        m.classList.toggle('viejo', i > -1 && i < vis.length - 2);
+      });
+    };
+    const oficio = EscenaOficio.montarOficio({
+      caja: mEsc,
+      lienzo: document.getElementById('m-lienzo'),
+      maquina: reduce ? null : document.getElementById('m-maquina'),
+      navaja: reduce ? null : document.getElementById('m-navaja'),
+      progresoInicial: reduce ? 1 : 0,
+      alCambiar: texto,
+    });
+    if (!reduce) {
+      const leer = () => {
+        const r = sec.getBoundingClientRect();
+        oficio.irA(-r.top / (r.height - innerHeight));
+      };
+      addEventListener('scroll', leer, {passive: true});
+      addEventListener('resize', leer);
+      leer();
+    }
   }
 </script>
 </body>
