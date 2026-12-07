@@ -1,4 +1,4 @@
-:HL["/navaja-site/_next/static/chunks/1po60oyrmq84o.css","style"]
+:HL["/navaja-site/_next/static/chunks/2so6oherxpty3.css","style"]
 :HL["/navaja-site/_next/static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/navaja-site/_next/static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/navaja-site/_next/static/media/BebasNeue_Regular-s.p.0wg--a4mmbvzk.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
@@ -6,7 +6,7 @@
 :HL["/navaja-site/_next/static/media/PlusJakartaSans_Medium-s.p.0t8dzwivz-vi3.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/navaja-site/_next/static/media/PlusJakartaSans_Regular-s.p.1amftdhvv59tn.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
 :HL["/navaja-site/_next/static/media/PlusJakartaSans_SemiBold-s.p.2qc8zi-k_yfx1.ttf","font",{"crossOrigin":"","type":"font/ttf"}]
-:HL["/navaja-site/_next/static/chunks/1-oxq8apy8mwb.css","style"]
+:HL["/navaja-site/_next/static/chunks/20snioaqr122f.css","style"]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"navaja-barber-studio","s":["fuentes"]},"h":131168,"c":"$Q2"}]]
-0:{"b":"1IKB4SwMxCcoI1FC2FPNj","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
+0:{"b":"fEeeUohzwiveuPiU8UGWX","t":{"t":{"s":"","h":262224,"c":"$Q1"}}}
