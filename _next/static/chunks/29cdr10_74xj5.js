@@ -1,0 +1,1 @@
+(globalThis.TURBOPACK||(globalThis.TURBOPACK=[])).push(["object"==typeof document?document.currentScript:void 0,20904,(a,b,c)=>{b.exports={horas:["09:00","10:00","11:30","14:00","15:30","17:00"]}}]);
